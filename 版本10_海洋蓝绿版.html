@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红果短剧专属应用</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        body { background: linear-gradient(135deg, #009688, #00796b); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; color: white; }
+        .container { max-width: 400px; width: 100%; background: rgba(255,255,255,0.1); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 2px solid #009688; }
+        .header { text-align: center; margin-bottom: 25px; }
+        .icon { font-size: 60px; color: #009688; margin-bottom: 15px; }
+        .title { font-size: 26px; font-weight: bold; color: white; margin-bottom: 8px; }
+        .subtitle { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+        .badge { background: rgba(255,255,255,0.2); color: white; padding: 8px 15px; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: bold; margin-bottom: 20px; }
+        .reward { background: rgba(255,255,255,0.2); color: white; border-radius: 15px; padding: 20px; text-align: center; margin-bottom: 25px; }
+        .reward-text { font-size: 32px; font-weight: bold; margin: 10px 0; }
+        .btn { background: white; color: #009688; border: none; border-radius: 12px; padding: 20px; font-size: 20px; font-weight: bold; width: 100%; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .info { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 15px; margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.9); }
+        .footer { text-align: center; color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 25px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">🌊</div>
+            <h1 class="title">红果短剧专属应用</h1>
+            <p class="subtitle">海洋蓝绿版 · 海洋蓝绿主题</p>
+            <div class="badge">🔒 官方正版 · 安全获取</div>
+        </div>
+        
+        <div class="reward">
+            <div style="font-size: 16px;">新用户专享</div>
+            <div class="reward-text">专属奖励</div>
+            <div style="font-size: 14px; opacity: 0.9;">新用户注册有专属奖励</div>
+        </div>
+        
+        <a href="https://d1g74ptqrk24lq.cloudfront.net/HGYshi927.apk" class="btn" onclick="trackDownload(10)">
+            <span>🎁</span> 马上领取应用
+        </a>
+        
+        <div class="info">
+            <div style="font-weight: bold; margin-bottom: 8px;">📋 应用信息：</div>
+            <div>• 名称：HGYshi927.apk</div>
+            <div>• 系统：Android 5.0+</div>
+            <div>• 大小：约50-100MB</div>
+            <div>• 安全：正版应用文件，可靠下载</div>
+        </div>
+        
+        <div class="footer">
+            <p>红果短剧应用 · 海洋蓝绿版</p>
+            <p>安全获取 · 立即体验</p>
+        </div>
+    </div>
+    
+    <script>
+        function trackDownload(v) {
+            console.log('获取跟踪版本' + v);
+            localStorage.setItem('get_v' + v, new Date().toISOString());
+            setTimeout(() => alert('✅ 开始获取应用文件\n安装后注册即可领取专属奖励！'), 100);
+        }
+        
+        // 微信内提示
+        if (/MicroMessenger/i.test(navigator.userAgent)) {
+            setTimeout(() => {
+                alert('💡 微信内获取提示：\n\n如在微信内无法直接获取：\n1. 点击右上角"..."\n2. 选择"在浏览器中打开"\n3. 返回此页面点击"立即领取"');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
